@@ -1,0 +1,4 @@
+docker-compose up --build -d
+
+#Ensure you provide the HF_TOKEN and LANGSMITH_API_KEY in the docker-compose.yaml
+#if you want to use local system or google collab check the readme file

@@ -1,0 +1,30 @@
+Resume 1:
+in the skills section add the following langchain, hugging face, anomaly detection
+
+Resume 2:
+Expand on the 'Software Engineer' experience bullet point to include specific details about the projects and technologies used beyond just 'Python and JavaScript'. Quantify achievements whenever possible (e.g., 'Developed and maintained X number of features', 'Reduced latency by Y%').
+
+Resume 3:
+The profile summary is good, but could be more targeted. Tailor it slightly to the specific job description, highlighting the most relevant skills and experiences. For example, emphasize experience with API design and scalability.
+
+Resume 4:
+The project section is valuable, but adding a brief description of the TaskManagementApplication's functionality and technologies used would strengthen it. Mentioning specific libraries or frameworks used beyond just 'full-stack' would be beneficial.
+
+Resume 5:
+Expand on the 'AutomatedDeploymentSystem' project. Detail the technologies used, challenges faced, and the impact of the pipeline (e.g., 'Implemented a fully automated CI/CD pipeline using Jenkins, Terraform, and Docker, resulting in a 20% reduction in deployment time and improved application stability').
+
+Resume 6:
+Consider adding a section for 'Tools & Technologies' that lists specific versions of the technologies used (e.g., React 18, Node.js 16, etc.) to demonstrate current expertise.
+
+Resume 7:
+While the resume lists the required skills, consider elaborating on specific tasks performed with each skill. Instead of just 'Developed new features', specify the type of features and the technologies used within those features.
+
+Resume 8:
+The project description could be more detailed. Elaborate on the architecture choices made, the technologies used beyond the listed skills, and the challenges overcome. Mention specific metrics of success (e.g., scalability, availability, cost savings).
+
+Resume 9:
+While the resume mentions 'Python' and 'JavaScript', explicitly stating the types of projects where these were used would strengthen the match. For example, 'Developed a recommendation engine API using Python and JavaScript' would be more impactful.
+
+
+Resume 10:
+Consider incorporating these keywords: mobile application, cross-platform development, backend services

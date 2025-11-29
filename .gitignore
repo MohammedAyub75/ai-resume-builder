@@ -1,0 +1,6 @@
+venv/*
+.venv/*
+gemma-3-transformers-gemma-3-1b-it-v1/*
+__pycache__
+model_usage*
+*model_usage.log*

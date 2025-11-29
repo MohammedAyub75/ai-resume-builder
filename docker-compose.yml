@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  resume-builder:
+    build: .
+    container_name: resume-builder
+    restart: always
+    ports:
+      - "${API_PORT}:8000"    # Maps API_PORT from .env (default 8000) → container's backend API
+      - "8501:8501"           # Streamlit frontend (fixed mapping, not from .env)
+    env_file:
+      - .env                  # Loads all environment variables from the .env file
+    environment:
+      # Model configuration
+      MODEL_PATH: ${MODEL_PATH}                  # Hugging Face model path
+      USE_GPU: ${USE_GPU}                        # Whether GPU is enabled
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME}
+
+      # Generation parameters
+      MAX_NEW_TOKENS: ${MAX_NEW_TOKENS}
+      MAX_NEW_TOKENS_ANALYSIS: ${MAX_NEW_TOKENS_ANALYSIS}
+      MAX_NEW_TOKENS_PROFILE_SUMMARY: ${MAX_NEW_TOKENS_PROFILE_SUMMARY}
+      MAX_NEW_TOKENS_FULL_CV: ${MAX_NEW_TOKENS_FULL_CV}
+      MAX_NEW_TOKENS_FULL_SECTION: ${MAX_NEW_TOKENS_FULL_SECTION}
+      MAX_NEW_TOKENS_LLAMA: ${MAX_NEW_TOKENS_LLAMA}
+      TEMPERATURE: ${TEMPERATURE}
+      TOP_P: ${TOP_P}
+      MAX_INPUT_LENGTH: ${MAX_INPUT_LENGTH}
+
+      # Text processing
+      CHUNK_SIZE: ${CHUNK_SIZE}
+      CHUNK_OVERLAP: ${CHUNK_OVERLAP}
+      CHUNK_SIZE_LLAMAINDEX: ${CHUNK_SIZE_LLAMAINDEX}
+      CHUNK_OVERLAP_LLAMAINDEX: ${CHUNK_OVERLAP_LLAMAINDEX}
+      CHUNK_SIZE_TEXT_SPLITTER: ${CHUNK_SIZE_TEXT_SPLITTER}
+      CHUNK_OVERLAP_TEXT_SPLITTER: ${CHUNK_OVERLAP_TEXT_SPLITTER}
+
+      # Runtime and API config
+      QUANTIZATION: ${QUANTIZATION}
+      API_HOST: ${API_HOST}
+      API_PORT: ${API_PORT}
+      DEBUG: ${DEBUG}
+
+      # LangSmith integration
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT}
+      LANGSMITH_ENDPOINT: ${LANGSMITH_ENDPOINT}
+
+      # Hugging Face token (required to pull private models)
+      HF_TOKEN: ${HF_TOKEN}
+
+    volumes:
+      - .:/app    # Mounts current project folder into /app inside the container
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]  # Ensures NVIDIA GPU access inside container
